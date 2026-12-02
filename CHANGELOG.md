@@ -10,6 +10,7 @@ Pairs with companion MCP 1.10.1, whose server instructions and `session_end` des
 
 ### Changed
 - Setup docs: Codex in the ChatGPT desktop app adds the plugin from **Plugins → Add → Add a marketplace**, then connects under **MCP servers**. The Codex CLI shares that setup. ChatGPT's custom MCP server steps add **Create as a plugin**.
+- Skills know about project roles: admins can use `update_project` like the owner and see reporter details, and a viewer's agent reads and advises without retrying refused writes.
 
 ## [1.6.0] — 2026-11-23
 

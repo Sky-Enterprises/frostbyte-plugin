@@ -39,7 +39,7 @@ Read only what the plan needs:
 
 ## Planning the product
 
-When the user wants to shape the product rather than the board, `update_project` sets the pitch (`description`, up to 150 characters), `targetUser`, `problemToSolve`, `whyThisWins`, `productStage` (idea, mvp, launched or growth) and `currentFocus` (up to 140 characters). It's owner-only. Draft the wording in chat and write it when the user agrees or asks; set `currentFocus` only when asked.
+When the user wants to shape the product rather than the board, `update_project` sets the pitch (`description`, up to 150 characters), `targetUser`, `problemToSolve`, `whyThisWins`, `productStage` (idea, mvp, launched or growth) and `currentFocus` (up to 140 characters). Only the owner and admins can use it. Draft the wording in chat and write it when the user agrees or asks; set `currentFocus` only when asked.
 
 ## Limits and boundaries
 
