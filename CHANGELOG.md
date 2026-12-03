@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1] — 2026-12-03
+
+Pairs with companion MCP 1.11.0, which carries project roles in its tool descriptions. No skill changes.
+
+### Fixed
+- The Claude directory package leaves out the maintainer release notes, which the directory's validator refused in 1.7.0.
+
 ## [1.7.0] — 2026-12-03
 
 Pairs with companion MCP 1.10.1, whose server instructions and `session_end` description carry the same wrap-up check for apps without the plugin, and with Frostbyte project roles (owner, admin, member, viewer), whose MCP tools enforce the same rules as the skills.
