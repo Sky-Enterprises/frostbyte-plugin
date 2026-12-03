@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/Sky-Enterprises/frostbyte-plugin/releases"><img src="https://img.shields.io/github/v/release/Sky-Enterprises/frostbyte-plugin?label=plugin&color=2f81f7" alt="Latest release" /></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=dev.getfrostbyte"><img src="https://img.shields.io/badge/MCP_Registry-dev.getfrostbyte%2Ffrostbyte-555" alt="Official MCP Registry" /></a>
+  <a href="https://glama.ai/mcp/connectors/dev.getfrostbyte/frostbyte"><img src="https://glama.ai/mcp/connectors/dev.getfrostbyte/frostbyte/badges/score.svg" alt="Frostbyte MCP connector on Glama" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT licence" /></a>
 </p>
 
@@ -40,6 +41,10 @@ This plugin is the official way to connect Claude Code, Codex and Cursor. It wor
 Paste your API token when asked. You'll find it in Frostbyte under **Settings → Connections → Connect your agent**.
 
 **Codex**
+
+In the ChatGPT desktop app, open **Plugins**, click **Add**, then **Add a marketplace**, and enter `Sky-Enterprises/frostbyte-plugin`. On the **Personal** tab, click **+** next to Frostbyte, then open it, connect it under **MCP servers**, sign in to Frostbyte and approve access. It also works in the Codex CLI, which shares the app's setup (`~/.codex/config.toml`).
+
+In the Codex CLI:
 
 ```sh
 codex plugin marketplace add Sky-Enterprises/frostbyte-plugin
@@ -111,7 +116,7 @@ Draft release notes for v1.18.0, but don't publish it.
 
 - **The plugin** (this repository) adds the skills above, so your agent follows the same workflow every session.
 - **The [hosted MCP server](https://getfrostbyte.dev/docs/mcp-server)** at `https://getfrostbyte.dev/mcp` reads and writes your Frostbyte projects. Any MCP client can use it on its own.
-- **In Claude Code installed from this repository**, a SessionStart hook reads `.frostbyte.json` so each session starts in the right project. It makes no network calls. The Claude directory version leaves the hook out; its onboarding skill reads the same file when you first ask about Frostbyte.
+- **In Claude Code installed from this repository**, a SessionStart hook reads `.frostbyte.json` so each session starts in the right project. It makes no network calls. The Claude directory version leaves the hook out; its onboarding skill reads the same file when you first ask about Frostbyte. A Stop hook, once per session, asks the agent to offer a Frostbyte update when it changed files but wrote nothing back.
 
 ## Pricing
 

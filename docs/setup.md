@@ -6,10 +6,17 @@ Any Frostbyte account can connect, Free included. Paid plans are bought on the
 ## ChatGPT and Codex
 
 **ChatGPT.** Open **Plugins**, click **+**, then **Add custom MCP server**. Name it
-Frostbyte, paste `https://getfrostbyte.dev/mcp`, choose OAuth, then sign in to
-Frostbyte and approve access. Availability depends on your plan and workspace settings.
+Frostbyte, paste `https://getfrostbyte.dev/mcp`, choose OAuth, then **Create as a
+plugin**. Sign in to Frostbyte and approve access. Availability depends on your plan and
+workspace settings.
 
-**Codex.** Install the plugin, then sign in to Frostbyte:
+**Codex in the ChatGPT desktop app.** Open **Plugins**, click **Add**, then **Add a
+marketplace**, and enter `Sky-Enterprises/frostbyte-plugin`. On the **Personal** tab,
+click **+** next to Frostbyte. Open Frostbyte, connect it under **MCP servers**, sign in
+to Frostbyte and approve access. It also works in the Codex CLI, which shares the app's
+setup (`~/.codex/config.toml`).
+
+**Codex CLI.** Install the plugin, then sign in to Frostbyte:
 
 ```sh
 codex plugin marketplace add Sky-Enterprises/frostbyte-plugin
@@ -50,7 +57,10 @@ now `frostbyte`. Install `frostbyte@frostbyte-plugin` and enter your token again
 
 The bundled SessionStart hook reads only `.frostbyte.json`, stops at the repository
 boundary and makes no network calls. It needs jq or Python 3 to parse the file and
-skips grounding without them. Set `"grounding": false` in the file to pause it.
+skips grounding without them. The bundled Stop hook reads the same file and the
+session's local transcript, and needs jq: once per session, when the agent changed
+files or made commits but wrote nothing to Frostbyte, it asks the agent to offer an
+update. Set `"grounding": false` in the file to pause both.
 
 ## Cursor
 

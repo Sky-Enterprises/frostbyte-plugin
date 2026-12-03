@@ -35,14 +35,15 @@ Read only what the plan needs:
 - Title: short and imperative, under 100 characters ("Add password reset"). Description: 1–2 plain sentences on what and why. Technical approach, constraints and files go in `agentContext`.
 - `type` is feature, bug, improvement or other. `priority` is low, medium, high or critical.
 - Make each task one piece of work someone could pick up and finish. Split anything that hides several deliverables; fold anything trivial into a subtask.
-- Leave tasks unassigned unless the user says who. "Assign it to me" uses your member ID from `get_project`.
+- Leave tasks unassigned unless the user says who. "Assign it to me" uses your member ID from `get_project`. Viewers can't be assigned tasks.
 
 ## Planning the product
 
-When the user wants to shape the product rather than the board, `update_project` sets the pitch (`description`, up to 150 characters), `targetUser`, `problemToSolve`, `whyThisWins`, `productStage` (idea, mvp, launched or growth) and `currentFocus` (up to 140 characters). It's owner-only. Draft the wording in chat and write it when the user agrees or asks; set `currentFocus` only when asked.
+When the user wants to shape the product rather than the board, `update_project` sets the pitch (`description`, up to 150 characters), `targetUser`, `problemToSolve`, `whyThisWins`, `productStage` (idea, mvp, launched or growth) and `currentFocus` (up to 140 characters). Only the owner and admins can use it. Draft the wording in chat and write it when the user agrees or asks; set `currentFocus` only when asked.
 
 ## Limits and boundaries
 
 - The tools don't show the owner's plan, so never assume Free or warn about caps up front. A project owned by someone on Free is capped at 250 tasks across their projects, Done included, and 2 open releases per project: the active one and one upcoming. Shipped releases are unlimited, so plan one release ahead and keep the rest in the Backlog. If a write returns "limit reached", stop and tell the user what was and wasn't created (see "Plan limits" in `frostbyte:tasks`).
+- A viewer's agent reads but every write is refused (`get_project` says "Your role: Viewer"). Give the plan in chat, say an owner or admin can make them a member, and don't retry.
 - Planning never starts, completes or deletes work, and never completes a release. Removing obsolete tasks follows "Deleting" in `frostbyte:tasks`.
 - Tasks that come from signals stay in the Backlog unless the user picks a release, and are linked with `signals_link_task` (see `frostbyte:signals`).
