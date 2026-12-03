@@ -1,17 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [1.7.0] — 2026-12-03
 
-Pairs with Frostbyte project roles (owner, admin, member, viewer), whose MCP tools enforce the same rules.
-
-### Changed
-- Skills know about project roles: admins can use `update_project` like the owner, see reporter details and turn the public roadmap on, and onboarding lets them set product context.
-- A viewer's agent reads and advises without retrying refused writes, and planning gives a viewer's plan in chat instead of writing it.
-- Viewers can't be assigned tasks. When `create_task` or `update_task` refuses a viewer in `assignedTo`, the agent says an owner or admin can make them a member and asks before writing the task without them.
-
-## [1.7.0] — 2026-11-27
-
-Pairs with companion MCP 1.10.1, whose server instructions and `session_end` description carry the same wrap-up check for apps without the plugin.
+Pairs with companion MCP 1.10.1, whose server instructions and `session_end` description carry the same wrap-up check for apps without the plugin, and with Frostbyte project roles (owner, admin, member, viewer), whose MCP tools enforce the same rules as the skills.
 
 ### Added
 - When you finish a task or feature, write a handoff or wrap up, the agent checks whether the board reflects the work. If it doesn't, it asks once whether to update Frostbyte and says exactly what would change. It never syncs without your yes, and skips the offer when `task_complete` already ran or GitHub moved the task.
@@ -19,6 +10,9 @@ Pairs with companion MCP 1.10.1, whose server instructions and `session_end` des
 
 ### Changed
 - Setup docs: Codex in the ChatGPT desktop app adds the plugin from **Plugins → Add → Add a marketplace**, then connects under **MCP servers**. The Codex CLI shares that setup. ChatGPT's custom MCP server steps add **Create as a plugin**.
+- Skills know about project roles: admins can use `update_project` like the owner, see reporter details and turn the public roadmap on, and onboarding lets them set product context.
+- A viewer's agent reads and advises without retrying refused writes, and planning gives a viewer's plan in chat instead of writing it.
+- Viewers can't be assigned tasks. When `create_task` or `update_task` refuses a viewer in `assignedTo`, the agent says an owner or admin can make them a member and asks before writing the task without them.
 
 ## [1.6.0] — 2026-11-23
 
