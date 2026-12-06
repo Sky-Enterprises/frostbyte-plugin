@@ -10,6 +10,7 @@ Pairs with companion MCP 1.12.0 and Frostbyte's new In Review and Cancelled task
 - The agent cancels a task only when you ask, the same care it takes reopening a Done task, and never cancels a task that looks obsolete or duplicated.
 
 ### Changed
+- The notes skill reads the latest handoff from `dashboard_snapshot` or `whats_next`. In MCP 1.12.0, `get_project` names the newest handoff in one line instead of returning it in full.
 - `list_tasks` active tasks now include In Review, and `task_complete` refuses a cancelled task as well as a Done one.
 
 ## [1.7.1] — 2026-12-03
