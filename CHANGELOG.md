@@ -5,7 +5,7 @@
 Pairs with companion MCP 1.12.0 and Frostbyte's new In Review and Cancelled task statuses.
 
 ### Added
-- When the work ends in a pull request, or you asked to check it first, the agent completes the task with `status: "in-review"`. That hands it to In Review with the usual summary instead of marking it Done. Work committed locally still completes as Done.
+- When the work ends in a pull request, or you asked to check it first, the agent completes the task with `status: "in-review"`. That hands it to In Review with the usual summary instead of marking it Done, and leaves open subtasks as they are. Work committed locally still completes as Done.
 - The agent picks up feedback on an In Review task with `task_start`, which moves it back to In Progress.
 - The agent cancels a task only when you ask, the same care it takes reopening a Done task, and never cancels a task that looks obsolete or duplicated.
 
