@@ -124,6 +124,6 @@ Free to start. No per-seat fees. See [pricing](https://getfrostbyte.dev/pricing)
 
 ## Support
 
-[Setup and troubleshooting](docs/setup.md) · [Contact us](https://getfrostbyte.dev/contact) · [Changelog](CHANGELOG.md) · [Maintainer releases](docs/releasing.md)
+[Setup and troubleshooting](docs/setup.md) · [Contact us](https://getfrostbyte.dev/contact) · [Changelog](CHANGELOG.md) · [Maintainer releases](https://github.com/Sky-Enterprises/frostbyte-plugin/blob/main/docs/releasing.md)
 
 MIT licensed. Made by [Sky Enterprises](https://getfrostbyte.dev).
