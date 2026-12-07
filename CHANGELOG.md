@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+Pairs with companion MCP 1.13.0 and Frostbyte's redesigned Feedback Portal and User Signals.
+
+### Added
+- The signals skill covers `signals_merge` for duplicates (votes, linked tasks and comments move to the request it repeats) and the optional `publicReason` on `signals_dismiss`, which portal visitors see under Not planned.
+- Themes group related requests that aren't true duplicates: `signals_capture` with `kind: "theme"`, then `signals_theme_add` and `signals_theme_remove`. Themes never show on the portal, and linking a task to a theme links every request in it. `signals_list` takes `status: "themes"`.
+- `signals_reply` posts a public team reply on a portal request, optionally pinned, and emails the requester and commenters. The agent writes it only from your words, and offers it when a linked task is finished.
+
+### Changed
+- `signals_get` shows demand (votes and distinct reporters), voters' reasons and the request's portal comments.
+- Completing a release emails everyone who asked for or voted on a shipped request and left an email, not only the submitters. Starting a task linked to a request, or planning it, can email that request's people once per stage.
+
 ## [1.8.1] — 2026-12-07
 
 Pairs with companion MCP 1.12.0. No skill changes.
