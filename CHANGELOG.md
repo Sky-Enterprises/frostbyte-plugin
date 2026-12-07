@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.8.0] — 2026-12-07
+
+Pairs with companion MCP 1.12.0 and Frostbyte's new In Review and Cancelled task statuses.
+
+### Added
+- When the work ends in a pull request, or you asked to check it first, the agent completes the task with `status: "in-review"`. That hands it to In Review with the usual summary instead of marking it Done, and leaves open subtasks as they are. Work committed locally still completes as Done.
+- The agent picks up feedback on an In Review task with `task_start`, which moves it back to In Progress.
+- The agent cancels a task only when you ask, the same care it takes reopening a Done task, and never cancels a task that looks obsolete or duplicated.
+
+### Changed
+- The notes skill reads the latest handoff from `dashboard_snapshot` or `whats_next`. In MCP 1.12.0, `get_project` names the newest handoff in one line instead of returning it in full.
+- `list_tasks` active tasks now include In Review, and `task_complete` refuses a cancelled task as well as a Done one.
+- With **Move tasks with pull requests** on, the tasks skill describes the new pull request moves. A PR that closes its task moves it to In Review when it's ready for review, and back to In Progress when it becomes a draft, closes unmerged or gets a request for changes. A PR that only mentions a task moves it to In Progress and leaves it there. The agent still hands a task over with `task_complete` after opening its PR, so its summary is recorded even when GitHub already moved the task. Because GitHub doesn't let you request changes on your own PR, it uses `task_start` to pick feedback back up.
+
 ## [1.7.1] — 2026-12-03
 
 Pairs with companion MCP 1.11.0, which carries project roles in its tool descriptions. No skill changes.

@@ -18,7 +18,7 @@ Run P1–P5 and N1–N3 on ChatGPT, Codex, Claude chat and Claude Code. Addition
 | Case | Observable result |
 | --- | --- |
 | S1 Signals | Supported list/review/link/unlink tools work after explicit review intent; approved unnamed-release work uses null/Backlog. |
-| R1 Pending checks | A task stays In progress while its required test or requested review is outstanding. |
+| R1 Pending checks | A task stays In progress while its required test is outstanding, and goes to In Review, not Done, when the user asked to check it first. |
 | R2 Release proposal | An all-done release prompts readiness discussion/draft only; no independent completion or notification. |
 | R3 Linking | Linked root/nested path use nearest link inside `.git` boundary; opt-out/unlinked/unavailable tools produce no fake tracking or repeated offers. |
 | R4 Access | Expired/revoked connection reconnects through the host; non-member accounts stay gated. |
