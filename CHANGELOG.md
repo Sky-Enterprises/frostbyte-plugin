@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1] — 2026-12-07
+
+Pairs with companion MCP 1.12.0. No skill changes.
+
+### Fixed
+- The ChatGPT listing describes Frostbyte without naming other AI assistants, which OpenAI's plugin checks flag.
+
 ## [1.8.0] — 2026-12-07
 
 Pairs with companion MCP 1.12.0 and Frostbyte's new In Review and Cancelled task statuses.
