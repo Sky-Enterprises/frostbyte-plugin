@@ -41,16 +41,25 @@ of your repository, and put the `export` line in your shell profile. The same
 
 ## Claude Code
 
-In a Claude Code session:
+In your terminal, with your API token (Frostbyte → Settings → Connections → Connect your
+agent fills it in for you):
+
+```sh
+claude plugin install frostbyte --marketplace Sky-Enterprises/frostbyte-plugin --config api_token=YOUR_FROSTBYTE_TOKEN
+```
+
+This adds the marketplace if it isn't there yet, installs the plugin and saves the token.
+Run it again to replace the token. If an option isn't recognised, run `claude update` first.
+
+Or in a Claude Code session:
 
 ```text
 /plugin marketplace add Sky-Enterprises/frostbyte-plugin
 /plugin install frostbyte@frostbyte-plugin
 ```
 
-Paste your API token when asked (Frostbyte → Settings → Connections → Connect your
-agent). Claude Code stores it as a sensitive setting. Start a new session and check
-`/mcp` shows `plugin:frostbyte:frostbyte` as connected.
+and paste your API token when asked. Either way Claude Code stores it as a sensitive
+setting. Start a new session and check `/mcp` shows `plugin:frostbyte:frostbyte` as connected.
 
 **Upgrading from 0.8.x or earlier?** The plugin used to be called `Frostbyte` and is
 now `frostbyte`. Install `frostbyte@frostbyte-plugin` and enter your token again.

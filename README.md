@@ -33,12 +33,15 @@ This plugin is the official way to connect Claude Code, Codex and Cursor. It wor
 
 **Claude Code**
 
-```text
-/plugin marketplace add Sky-Enterprises/frostbyte-plugin
-/plugin install frostbyte@frostbyte-plugin
+In your terminal:
+
+```sh
+claude plugin install frostbyte --marketplace Sky-Enterprises/frostbyte-plugin --config api_token=YOUR_FROSTBYTE_TOKEN
 ```
 
-Paste your API token when asked. You'll find it in Frostbyte under **Settings → Connections → Connect your agent**.
+Frostbyte fills in your token in **Settings → Connections → Connect your agent**, so copy the command from there. Then start Claude Code. Running it again replaces the token. If an option isn't recognised, run `claude update` first.
+
+Or in a Claude Code session, run `/plugin marketplace add Sky-Enterprises/frostbyte-plugin`, then `/plugin install frostbyte@frostbyte-plugin`, and paste your token when asked.
 
 **Codex**
 
