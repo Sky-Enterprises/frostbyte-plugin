@@ -1,7 +1,22 @@
 # Prepare and release the plugin
 
-The plugin version is independent of Frostbyte's application version. This candidate
-is plugin **1.2.0** (adds the Cursor manifest), supporting companion MCP **1.7.0** (session handoffs and agent notes). Publish it only after that Frostbyte release is live in production.
+The plugin version is independent of Frostbyte's application version. Each release
+names the companion MCP version it needs in `CHANGELOG.md`; publish it only after that
+Frostbyte release is live in production.
+
+## What needs a release at all
+
+The hosted MCP server and the plugin reach users differently, so most Frostbyte
+changes need no plugin release:
+
+| Change | What to do |
+|---|---|
+| MCP tool behaviour or server code | Nothing here. Deploying Frostbyte updates every connection. ChatGPT rescans the server daily and keeps a changed tool's old definition live until the new one passes its checks |
+| MCP tool added, renamed or removed | No plugin release unless the skills mention it. Edit the tool names on the Claude connector listing (claude.ai/directory/manage/frostbyte), which a reviewer approves. Frostbyte's `tests/mcp-listed-tools.test.ts` fails until its `src/mcp/listed-tools.json` matches |
+| Skills, hooks, manifests or listing copy | A plugin release, below, then the platform steps for each marketplace |
+
+Skill changes cost a ChatGPT review each time, so batch them into occasional releases
+rather than one per Frostbyte patch.
 
 ## Prepare
 
@@ -71,10 +86,18 @@ command does not infer or execute them.
 ## Platform updates and recovery
 
 - **OpenAI:** use the existing submission identity through **With MCP**, hosted OAuth,
-  and shared skills. Uploading a draft, submitting for review and publishing approval
-  are distinct actions. Hosted-tool updates and package skills/assets/metadata have
-  different update procedures. Replacing a ZIP can reset attestations; inspect the
-  saved draft first. Never cancel an in-review version without authorisation.
+  and shared skills. Hosted tools are reviewed continuously: OpenAI scans the server
+  daily, **Rescan** (MCPs → Issues) triggers one, and no ZIP is needed for tool
+  changes. Skills, assets and metadata need a new ZIP (`frostbyte-<version>-openai.zip` from
+  the release), a release note and a review. There is no API: upload, submit for review
+  and publish are separate dashboard actions. Uploading a ZIP cancels a version still in
+  review, and replacing one can reset attestations; inspect the saved draft first. Never
+  cancel an in-review version without authorisation. Keep listing copy free of other AI
+  assistants' names, and treat every scan finding as blocking.
+- **Claude connector:** a separate listing for the hosted server. Users get server
+  changes on deploy; only its listing details (tool names, copy) need an edit, which is
+  reviewed. Saving the full editor during a review drops the listing back to Draft, so
+  check its status after every save.
 - **Claude directory:** the submission tracks the `claude-directory` branch (path
   root), which holds only released Claude packages. Its scan would otherwise hold
   every version for review over the release tooling on main (lockfile, scripts
