@@ -5,11 +5,12 @@
 Pairs with companion MCP 1.13.0 and Frostbyte's redesigned Feedback Portal and User Signals.
 
 ### Added
-- The signals skill covers `signals_merge` for duplicates (votes, linked tasks and comments move to the request it repeats) and the optional `publicReason` on `signals_dismiss`, which portal visitors see under Not planned.
+- The signals skill covers `signals_merge` for duplicates (votes, linked tasks and comments move to the request it repeats) and the optional `publicReason` on `signals_decline`, which portal visitors see under Not planned.
 - Themes group related requests that aren't true duplicates: `signals_capture` with `kind: "theme"`, then `signals_theme_add` and `signals_theme_remove`. Themes never show on the portal, and linking a task to a theme links every request in it. `signals_list` takes `status: "themes"`.
 - `signals_reply` posts a public team reply on a portal request, optionally pinned, and emails the requester and commenters. The agent writes it only from your words, and offers it when a linked task is finished.
 
 ### Changed
+- `signals_dismiss` is now `signals_decline`, matching Decline in the app. The old name is gone.
 - `signals_set_status` replaces `signals_mark_reviewed`. It sets a signal with no live task to Under review, Planned, In progress or Shipped, from any status; Planned and In progress email the people who asked or voted, so the agent confirms first. A linked task's progress still wins.
 - `signals_list` takes the Signals page's tabs as `status`: new (default), reviewed, planned, in-progress, shipped, closed, themes or all. Saved for later is gone; saved signals moved to Under review.
 - Signal types are bug, feature and feedback. Observation is gone: a pattern across several signals is a theme, and a one-off note is feedback.
