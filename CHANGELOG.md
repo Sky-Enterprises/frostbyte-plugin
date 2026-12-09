@@ -10,6 +10,7 @@ Pairs with companion MCP 1.13.0 and Frostbyte's redesigned Feedback Portal and U
 - `signals_reply` posts a public team reply on a portal request, optionally pinned, and emails the requester and commenters. The agent writes it only from your words, and offers it when a linked task is finished.
 
 ### Changed
+- Free no longer caps open releases, so the agent can plan as many releases ahead as you like. The tasks and planning skills drop the two-open-release rule.
 - `signals_get` shows demand (votes and distinct reporters), voters' reasons and the request's portal comments.
 - Completing a release emails everyone who asked for or voted on a shipped request and left an email, not only the submitters. Starting a task linked to a request, or planning it, can email that request's people once per stage.
 
