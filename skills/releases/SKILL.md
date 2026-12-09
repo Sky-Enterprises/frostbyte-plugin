@@ -24,7 +24,7 @@ Releases group what ships and make up the project's timeline. Change their statu
 
 ## Release notes
 
-Draft them from what shipped (`get_release` with `taskStatus: "done"`) and show the draft in chat. Save only when asked, as `releaseNotes` and `changelogTitle` on `update_release` (an empty string clears either). Saving doesn't complete the release or email anyone. The post reaches the Feedback Portal changelog when the release is published from the app, or as it completes when `changelogAutoPublish` is on, and edits to a published release show publicly straight away. Cover and inline images are uploaded in the app, on Indie and above.
+Draft them from what shipped (`get_release` with `taskStatus: "done"`) and show the draft in chat. Save only when asked, as `releaseNotes` and `changelogTitle` on `update_release` (an empty string clears either). Saving doesn't complete the release or email anyone. The post reaches the Feedback Portal changelog when the release is published from the app, or as it completes when `changelogAutoPublish` is on, and edits to a published release show publicly straight away. Cover and inline images are uploaded in the app.
 
 The post lists every Done task in the release unless it's hidden. `get_release` marks hidden ones "[hidden from changelog]". Before you set `changelogAutoPublish: true` (only when the user asks to publish), list the Done tasks the post will show and ask which to leave out, then send that choice as `changelogHiddenTaskIds` (it replaces the list; `[]` shows every Done task). Hidden tasks also stay out of the post's delivered requests and shipped emails.
 
