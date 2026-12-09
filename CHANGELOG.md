@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.9.0] — 2026-12-09
 
 Pairs with companion MCP 1.13.0 and Frostbyte's redesigned Feedback Portal and User Signals.
 
@@ -10,10 +10,12 @@ Pairs with companion MCP 1.13.0 and Frostbyte's redesigned Feedback Portal and U
 - `signals_reply` posts a public team reply on a portal request, optionally pinned, and emails the requester and commenters. The agent writes it only from your words, and offers it when a linked task is finished.
 
 ### Changed
+- `signals_set_status` replaces `signals_mark_reviewed`. It sets a signal with no live task to Under review, Planned, In progress or Shipped, from any status; Planned and In progress email the people who asked or voted, so the agent confirms first. A linked task's progress still wins.
+- `signals_list` takes the Signals page's tabs as `status`: new (default), reviewed, planned, in-progress, shipped, closed, themes or all. Saved for later is gone; saved signals moved to Under review.
 - Signal types are bug, feature and feedback. Observation is gone: a pattern across several signals is a theme, and a one-off note is feedback.
 - `signals_update` with `hiddenFromPortal: false` can show a signal the team captured on the portal; it never names the reporter. Themes never show.
 - Free no longer caps open releases, so the agent can plan as many releases ahead as you like. The tasks and planning skills drop the two-open-release rule.
-- `signals_get` shows demand (votes and distinct reporters), voters' reasons and the request's portal comments.
+- `signals_get` shows the status visitors see, whether the signal is on the portal, demand (votes and distinct reporters), voters' reasons and the request's portal comments.
 - Completing a release emails everyone who asked for or voted on a shipped request and left an email, not only the submitters. Starting a task linked to a request, or planning it, can email that request's people once per stage.
 
 ## [1.8.1] — 2026-12-07

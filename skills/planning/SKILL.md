@@ -15,7 +15,7 @@ Read only what the plan needs:
 - `list_releases`: what's upcoming, active and shipped, with target dates. `get_release` lists one release's tasks.
 - `list_tasks` with `search`, `releaseId` or `areaId`: what already exists, so the plan reuses and moves tasks instead of duplicating them.
 - `whats_next`: the dashboard's current priorities and release advisory.
-- `signals_list`: what users are asking for, when the plan should answer demand. Skip it if User Signals is turned off.
+- `signals_list`: what users are asking for, when the plan should answer demand; `status: "themes"` shows requests already grouped, and `signals_get` on a theme totals their votes. Skip it if User Signals is turned off.
 
 ## Propose, then write
 
