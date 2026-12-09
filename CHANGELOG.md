@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Free no longer caps open releases, so the agent can plan as many releases ahead as you like. The tasks and planning skills drop the two-open-release rule.
+
 ## [1.8.1] — 2026-12-07
 
 Pairs with companion MCP 1.12.0. No skill changes.
