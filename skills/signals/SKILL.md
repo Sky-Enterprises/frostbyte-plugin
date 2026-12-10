@@ -26,4 +26,4 @@ Act on an explicit request; otherwise recommend and wait. Never sweep the queue 
 - `signals_unlink_task` removes one link with its votes and evidence; the task and the signal stay.
 - `signals_delete` with `confirm: true` removes a signal permanently, only when the user asks for permanent deletion. Prefer declining.
 
-Only the owner and admins see reporter names and emails. On a Free owner's project, capture stops at 20 signals in New (themes don't count); tell the user rather than retrying.
+Only the owner and admins see reporter names and emails. Signals have no cap on any plan.

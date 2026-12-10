@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.2] — 2026-12-10
+
+Pairs with companion MCP 1.14.1 and Frostbyte v1.25.0.
+
+### Changed
+- Free no longer caps signals or people, so the signals and tasks skills drop the 20-signal rule and `signals_capture` never reports a limit.
+- The tasks skill covers Free's new 100 MB limit on task attachments: when an upload is refused, stop and pass the upgrade on rather than deleting attachments to make room.
+
 ## [1.9.1] — 2026-12-10
 
 Pairs with companion MCP 1.14.0.
