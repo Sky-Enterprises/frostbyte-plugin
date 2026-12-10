@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1] — 2026-12-10
+
+Pairs with companion MCP 1.14.0.
+
+### Changed
+- Project stages are idea, mvp, launched and maintenance. Growth is folded into Live (`launched`), so the planning skill no longer offers it.
+
 ## [1.9.0] — 2026-12-09
 
 Pairs with companion MCP 1.13.0 and Frostbyte's redesigned Feedback Portal and User Signals.
