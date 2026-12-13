@@ -12,7 +12,7 @@
     {
       "name": "frostbyte",
       "source": "./",
-      "description": "The project tracker for software built with agents. Your agent reads the Frostbyte plan and writes progress, notes and decisions back.",
+      "description": "The simple project tracker for building software. Your agent reads the Frostbyte plan and writes progress, notes and decisions back.",
       "version": "1.9.2",
       "category": "productivity",
       "tags": [
