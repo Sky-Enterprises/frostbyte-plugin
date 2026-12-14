@@ -1,6 +1,6 @@
 {
   "name": "frostbyte",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "description": "The simple project tracker for building software. Your agent reads the Frostbyte plan and writes progress, notes and decisions back.",
   "author": {
     "name": "Sky Enterprises",

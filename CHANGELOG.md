@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.4] — 2026-12-14
+
+Pairs with companion MCP 1.14.2.
+
+### Changed
+- The docs skill no longer tells the agent to fetch docs pages from the shell. It reads them with its web tool, and links the page when it can't, so the package ships no download commands for the Claude directory's policy check.
+
 ## [1.9.3] — 2026-12-14
 
 Pairs with companion MCP 1.14.1. No skill changes.
