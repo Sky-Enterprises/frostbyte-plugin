@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.5] — 2026-12-15
+
+Pairs with companion MCP 1.15.0.
+
+### Changed
+- The tasks skill covers dates for reports: `list_tasks` takes `completedSince` and shows when each Done task was done, and `get_activity` takes `since` and pages back with `before`, so a weekly summary can read the whole week.
+
 ## [1.9.4] — 2026-12-14
 
 Pairs with companion MCP 1.14.2.
