@@ -5,7 +5,7 @@
 Pairs with companion MCP 1.14.1. No skill changes.
 
 ### Changed
-- Listing copy matches Frostbyte's positioning: the simple project tracker for building software, for founders and small teams turning their product vision and user feedback into the next release. The ChatGPT description no longer names other assistants.
+- Listing copy matches Frostbyte's positioning: the simple project tracker for building software, for founders and small teams turning their product vision and user feedback into the next release. The Codex description no longer names other assistants.
 
 ## [1.9.2] — 2026-12-10
 
