@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.3] — 2026-12-14
+
+Pairs with companion MCP 1.14.1. No skill changes.
+
+### Changed
+- Listing copy matches Frostbyte's positioning: the simple project tracker for building software, for founders and small teams turning their product vision and user feedback into the next release. The Codex description no longer names other assistants.
+
 ## [1.9.2] — 2026-12-10
 
 Pairs with companion MCP 1.14.1 and Frostbyte v1.25.0.
