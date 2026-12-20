@@ -1,10 +1,16 @@
 # Changelog
 
-## [1.9.5] — 2026-12-15
+## [1.10.0] — 2026-12-27
 
-Pairs with companion MCP 1.15.0.
+Pairs with companion MCP 1.16.0 and Frostbyte v1.27.0. Folds in 1.9.5, which was never published.
+
+### Added
+- The signals skill covers attaching evidence to a signal with `signals_add_attachment` or a single-use `signals_create_attachment_upload` link: at most 3 files a signal, none on themes, and the link stays out of chat.
 
 ### Changed
+- `whats_next`, `task_start` and `dashboard_snapshot` now return the owner's Agent guidance next to Current Focus, and the tasks skill asks the agent to read it before its first write in a project.
+- Task type is optional: the planning skill leaves it unset unless feature, bug or improvement clearly fits. "Other" is gone.
+- On Free, signal files an agent adds share the owner's 100 MB upload limit with task attachments.
 - The tasks skill covers dates for reports: `list_tasks` takes `completedSince` and shows when each Done task was done, and `get_activity` takes `since` and pages back with `before`, so a weekly summary can read the whole week.
 
 ## [1.9.4] — 2026-12-14
