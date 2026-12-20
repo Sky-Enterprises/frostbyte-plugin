@@ -1,8 +1,8 @@
 # Changelog
 
-## [1.10.0] — 2026-12-27
+## [1.10.0] — 2026-12-21
 
-Pairs with companion MCP 1.16.0 and Frostbyte v1.27.0. Folds in 1.9.5, which was never published.
+Pairs with companion MCP 1.16.0 and Frostbyte v1.26.0. Folds in 1.9.5, which was never published.
 
 ### Added
 - The signals skill covers attaching evidence to a signal with `signals_add_attachment` or a single-use `signals_create_attachment_upload` link: at most 3 files a signal, none on themes, and the link stays out of chat.
