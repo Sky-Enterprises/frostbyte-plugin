@@ -12,6 +12,7 @@ Pairs with companion MCP 1.16.0 and Frostbyte v1.26.0. Folds in 1.9.5, which was
 - Task type is optional: the planning skill leaves it unset unless feature, bug or improvement clearly fits. "Other" is gone.
 - On Free, signal files an agent adds share the owner's 100 MB upload limit with task attachments.
 - The tasks skill covers dates for reports: `list_tasks` takes `completedSince` and shows when each Done task was done, and `get_activity` takes `since` and pages back with `before`, so a weekly summary can read the whole week.
+- The tasks skill covers filtering by person: `list_tasks` takes `assignee` as `me`, `none` or a member ID.
 
 ## [1.9.4] — 2026-12-14
 
