@@ -19,7 +19,7 @@ Read only what the plan needs:
 
 ## Propose, then write
 
-1. **Lay the plan out in chat.** For each release, list its tasks (short title, type, priority, area), the existing tasks that move in or out, and what stays in the Backlog. Say what you'd cut or defer and why. For a large plan, summarise by release and area instead of listing every field.
+1. **Lay the plan out in chat.** For each release, list its tasks (short title, type if any, priority, area), the existing tasks that move in or out, and what stays in the Backlog. Say what you'd cut or defer and why. For a large plan, summarise by release and area instead of listing every field.
 2. **Wait for approval.** "Plan v1.3" asks for a plan, not for fifty new tasks. An explicit instruction to write ("create these", "set it up in Frostbyte") authorises that write. Approving a plan covers what was in it, not extras you think of later.
 3. **Write it.**
    - Releases first, with `create_release` (default `upcoming`, optional `targetDate`) and a `description` of what each covers and why. Make one `active` only when the user asks; that moves the current active release to upcoming.
@@ -33,7 +33,7 @@ Read only what the plan needs:
 ## Writing planned tasks
 
 - Title: short and imperative, under 100 characters ("Add password reset"). Description: 1–2 plain sentences on what and why. Technical approach, constraints and files go in `agentContext`.
-- `type` is feature, bug, improvement or other. `priority` is low, medium, high or critical.
+- `type` is optional: feature, bug or improvement. Leave it unset unless one clearly fits. `priority` is low, medium, high or critical.
 - Make each task one piece of work someone could pick up and finish. Split anything that hides several deliverables; fold anything trivial into a subtask.
 - Leave tasks unassigned unless the user says who. "Assign it to me" uses your member ID from `get_project`. Viewers can't be assigned tasks.
 
