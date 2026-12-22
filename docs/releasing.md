@@ -103,6 +103,11 @@ command does not infer or execute them.
   every version for review over the release tooling on main (lockfile, scripts
   naming icons, credential-named variables). Scheduled/webhook scans can publish a
   passing version according to the publish setting; verify it before publishing.
+  Its policy check refuses a new plugin with any image or font besides the icon, or
+  text that shows one (1.9.4 was blocked for this). `release.mjs` leaves
+  `assets/` and the README's image blocks out of the Claude package, and `check` fails
+  if an image gets back in. After every publish, open the submission's Versions tab and
+  confirm the new version passed: a refusal shows only there.
   Do not confuse the directory with Anthropic's curated `claude-plugins-official`.
 - **Cursor:** the Cursor Marketplace reads this repository (default branch) directly,
   with no archive, so `.cursor-plugin/` on main is what reviewers see. Submitting is a
@@ -115,6 +120,10 @@ command does not infer or execute them.
 - **Claude Code:** custom marketplace users control refresh/auto-update. See setup.
 - **Codex local:** installed copies live in the host cache. Refresh/reinstall them;
   a source checkout edit alone does not update an installed package.
+
+Test before publishing: upload the prepared OpenAI ZIP as a draft first. OpenAI checks it
+on upload, and its rules change between releases (1.10.1 was refused for missing OAuth
+URLs), so a refusal found after publishing costs another version.
 
 If preparation fails, publish nothing. Retain the last known-good revision and
 receipt. If review is held, keep the live version and address the finding. Correct

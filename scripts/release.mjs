@@ -95,6 +95,8 @@ export function check(root = repo, host = 'source') {
     const validateMcp = ajv.compile(json(join(repo, 'scripts/schemas/mcp.schema.json')));
     assert(validateMcp(portable), JSON.stringify(validateMcp.errors));
     assert(mcp.mcpServers.frostbyte.url === 'https://getfrostbyte.dev/mcp' && mcp.mcpServers.frostbyte.extensions?.['com.openai']?.auth?.type === 'oauth', 'Public MCP must use hosted OAuth');
+    // OpenAI rejects the upload without these, even though the server publishes them as OAuth metadata.
+    for (const key of ['authorizationUrl', 'tokenUrl', 'registrationUrl']) assert(mcp.mcpServers.frostbyte.extensions['com.openai'].auth[key]?.startsWith('https://getfrostbyte.dev/oauth/'), `Missing OAuth endpoint: ${key}`);
     const ext = manifest.extensions['com.openai'], ui = ext.interface;
     assert(ui.displayName.length <= 30 && ui.shortDescription.length <= 30 && ui.longDescription.length <= 4000, 'Listing text exceeds limits');
     assert(categories.includes(ui.category), 'Unsupported category');

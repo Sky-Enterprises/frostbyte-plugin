@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2] — 2026-12-22
+
+Pairs with companion MCP 1.16.0. No skill changes.
+
+### Changed
+- The ChatGPT package declares Frostbyte's OAuth endpoints, which OpenAI now requires on upload.
+
 ## [1.10.1] — 2026-12-22
 
 Pairs with companion MCP 1.16.0. No skill changes.
