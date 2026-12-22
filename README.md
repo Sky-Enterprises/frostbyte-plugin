@@ -1,17 +1,6 @@
-<p align="center">
-  <a href="https://getfrostbyte.dev"><img src="assets/icon.png" width="80" alt="Frostbyte" /></a>
-</p>
-
 <h1 align="center">Frostbyte for Claude Code, Codex and Cursor</h1>
 
 <p align="center"><strong>The simple project tracker for building software.</strong></p>
-
-<p align="center">
-  <a href="https://github.com/Sky-Enterprises/frostbyte-plugin/releases"><img src="https://img.shields.io/github/v/release/Sky-Enterprises/frostbyte-plugin?label=plugin&color=2f81f7" alt="Latest release" /></a>
-  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=dev.getfrostbyte"><img src="https://img.shields.io/badge/MCP_Registry-dev.getfrostbyte%2Ffrostbyte-555" alt="Official MCP Registry" /></a>
-  <a href="https://glama.ai/mcp/connectors/dev.getfrostbyte/frostbyte"><img src="https://glama.ai/mcp/connectors/dev.getfrostbyte/frostbyte/badges/score.svg" alt="Frostbyte MCP connector on Glama" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT licence" /></a>
-</p>
 
 <p align="center">
   <a href="https://getfrostbyte.dev">Website</a> ·
@@ -20,8 +9,6 @@
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://getfrostbyte.dev/contact">Support</a>
 </p>
-
-<p align="center"><img src="assets/dashboard.webp" alt="Frostbyte dashboard with Project Health, What's Next, the active release and recent agent activity" /></p>
 
 ## What is Frostbyte?
 
@@ -103,17 +90,6 @@ Draft release notes for v1.18.0, but don't publish it.
 | **Notes** | Leaves a session handoff for the next session and keeps lasting context, such as architecture, in a few project notes. |
 | **Onboarding** | Links a repository to a Frostbyte project with a `.frostbyte.json` file, and sets up an empty project from your README, TODO.md or build plan. Shows the plan first and never changes your files. |
 | **Docs and support** | Answers how Frostbyte works from the live docs. |
-
-<table>
-  <tr>
-    <td width="50%"><img src="assets/tasks-board.webp" alt="Frostbyte task board for release 1.1.0" /></td>
-    <td width="50%"><img src="assets/agent-update.webp" alt="A finished task with the agent's update and the files it changed" /></td>
-  </tr>
-  <tr>
-    <td align="center">Your board, filtered to the next release</td>
-    <td align="center">The agent's update on a finished task</td>
-  </tr>
-</table>
 
 ## How it works
 

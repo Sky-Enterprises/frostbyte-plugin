@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1] — 2026-12-22
+
+Pairs with companion MCP 1.16.0. No skill changes.
+
+### Changed
+- The Claude directory package leaves out the README's screenshots, which that directory's policy check refuses. The repository README and the ChatGPT package keep them.
+
 ## [1.10.0] — 2026-12-22
 
 Pairs with companion MCP 1.16.0 and Frostbyte v1.26.0. Folds in 1.9.5, which was never published.
