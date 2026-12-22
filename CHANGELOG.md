@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.10.0] — 2026-12-21
+## [1.10.0] — 2026-12-22
 
 Pairs with companion MCP 1.16.0 and Frostbyte v1.26.0. Folds in 1.9.5, which was never published.
 
