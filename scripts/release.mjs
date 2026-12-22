@@ -78,12 +78,16 @@ export function check(root = repo, host = 'source') {
   assert(manifest.name === 'frostbyte' && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(manifest.version), 'Invalid identity/version');
   if (host === 'claude') {
     icon(root, manifest.icon, 512);
-    assert(manifest.userConfig.api_token.sensitive && manifest.mcpServers === './.mcp.json', 'Claude user configuration missing');
+    assert(manifest.userConfig.api_token.sensitive, 'Claude user configuration missing');
     assert(json(join(root, '.mcp.json')).mcpServers.frostbyte.headers.Authorization === 'Bearer ${user_config.api_token}', 'Unexpected Claude authentication');
     // The Claude directory refuses command hooks and scripts from unverified organisations.
     assert(!files.some(f => f.startsWith('hooks/')), 'Claude directory package contains hooks');
-    // Its policy check also refuses any image but the icon, and text that shows one.
-    assert(!files.some(f => /\.(?:png|webp|svg|jpe?g|gif)$/i.test(f) && f !== '.claude-plugin/icon.png') && !readFileSync(join(root, 'README.md'), 'utf8').includes('<img'), 'Claude directory package contains images');
+    // Its policy check also refuses any image but the icon, and text with commands or names of settings files.
+    assert(!files.some(f => /\.(?:png|webp|svg|jpe?g|gif)$/i.test(f) && f !== '.claude-plugin/icon.png'), 'Claude directory package contains images');
+    for (const f of files.filter(f => /\.(?:md|json)$/.test(f) && f !== '.mcp.json')) {
+      const hit = readFileSync(join(root, f), 'utf8').match(/<img|```(?:sh|bash)|\b(?:npm|npx|curl|wget|SessionStart)\b|\b(?:claude|codex) (?:mcp|plugin)\b|(?:CLAUDE|AGENTS)\.md|\.mcp\.json|settings\.json|\.env\b|\$\{?[A-Z_]/);
+      assert(!hit, `Claude directory package text the policy check refuses in ${f}: ${hit?.[0]}`);
+    }
   } else {
     const ajv = new Ajv2020({allErrors: true}); addFormats(ajv);
     const validate = ajv.compile(json(join(repo, 'scripts/schemas/plugin.schema.json')));
@@ -126,12 +130,12 @@ export function check(root = repo, host = 'source') {
   return {version: manifest.version, files};
 }
 
-// Drops the README's image blocks for the Claude package, which ships no assets/.
-const withoutImages = readme => readme.replace(/<(p|table)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<img[\s\S]*?<\/\1>\n*/g, '');
-
 const allowed = (file, host) => file.startsWith('skills/') || (host === 'openai' && file.startsWith('assets/')) || file === 'LICENSE' || (host === 'openai'
   ? ['openai/plugin.json','openai/mcp.json'].includes(file)
-  : ['.claude-plugin/plugin.json','.claude-plugin/icon.png','.mcp.json','README.md','CHANGELOG.md','docs/setup.md','docs/historical-releases.md','docs/historical-releases.json'].includes(file));
+  : ['.claude-plugin/plugin.json','.claude-plugin/icon.png','.mcp.json','docs/claude-directory-readme.md'].includes(file));
+
+// Each package's paths differ from the repository's: ChatGPT's manifests sit at the root, and Claude's README is its own.
+const packagePath = (file, host) => host === 'openai' ? file.replace(/^openai\//, '') : file === 'docs/claude-directory-readme.md' ? 'README.md' : file;
 
 export function prepare(ref, output) {
   assert(ref, 'Pass --ref with an immutable commit');
@@ -156,9 +160,9 @@ export function prepare(ref, output) {
     for (const host of ['openai','claude']) {
       const stage=mkdtempSync(join(tmpdir(),`frostbyte-${host}-`));
       try {
-        const packaged=new Map(tracked.filter(f=>allowed(f,host)).map(f=>[host==='openai'?f.replace(/^openai\//,''):f,f]));
+        const packaged=new Map(tracked.filter(f=>allowed(f,host)).map(f=>[packagePath(f,host),f]));
         const inventory=[...packaged.keys()].sort();
-        for(const file of inventory){const dest=join(stage,file);mkdirSync(dirname(dest),{recursive:true});const bytes=readFileSync(join(source,packaged.get(file)));writeFileSync(dest,host==='claude'&&file==='README.md'?withoutImages(bytes.toString()):bytes);chmodSync(dest,modes.get(packaged.get(file)));utimesSync(dest,new Date('2000-01-01T00:00:00Z'),new Date('2000-01-01T00:00:00Z'));}
+        for(const file of inventory){const dest=join(stage,file);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,readFileSync(join(source,packaged.get(file))));chmodSync(dest,modes.get(packaged.get(file)));utimesSync(dest,new Date('2000-01-01T00:00:00Z'),new Date('2000-01-01T00:00:00Z'));}
         check(stage,host);
         const name=`frostbyte-${version}-${host}.zip`, path=join(output,name);
         rmSync(path,{force:true});run('zip',['-q','-X',path,...inventory],stage);

@@ -90,7 +90,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Frostbyte now works in ChatGPT. Ask what to work on next, start and finish tasks, put work in the release and area you name, and draft release notes. Tasks stay in progress until the agreed checks are done, and the agent never ships a release on its own."
+        "release_notes": "Attach files to user signals, filter tasks by person, and read your project's agent guidance before work starts. Task types are now optional."
       }
     }
   }

@@ -104,9 +104,11 @@ command does not infer or execute them.
   naming icons, credential-named variables). Scheduled/webhook scans can publish a
   passing version according to the publish setting; verify it before publishing.
   Its policy check refuses a new plugin with any image or font besides the icon, or
-  text that shows one (1.9.4 was blocked for this). `release.mjs` leaves
-  `assets/` and the README's image blocks out of the Claude package, and `check` fails
-  if an image gets back in. After every publish, open the submission's Versions tab and
+  text that shows one (1.9.4 was blocked for this), and any text with install or shell
+  commands, `$TOKEN` variables, hook names or settings file names such as `.mcp.json`
+  (1.10.1 was). So the Claude package carries only the skills, manifest, server config,
+  licence and `docs/claude-directory-readme.md` as its README, and `prepare` fails if
+  such text gets into any of them, skills included. After every publish, open the submission's Versions tab and
   confirm the new version passed: a refusal shows only there.
   Do not confuse the directory with Anthropic's curated `claude-plugins-official`.
 - **Cursor:** the Cursor Marketplace reads this repository (default branch) directly,

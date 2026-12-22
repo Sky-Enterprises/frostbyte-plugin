@@ -21,7 +21,6 @@
   "privacyPolicyUrl": "https://getfrostbyte.dev/legal/privacy",
   "termsOfServiceUrl": "https://getfrostbyte.dev/legal/terms-of-service",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "userConfig": {
     "api_token": {
       "type": "string",

@@ -2,9 +2,11 @@
 
 ## [1.10.2] — 2026-12-22
 
-Pairs with companion MCP 1.16.0. No skill changes.
+Pairs with companion MCP 1.16.0.
 
 ### Changed
+- The Claude directory package is smaller: skills, manifest, server config, licence and a short README. The directory's policy check refuses commands and settings file names in any text, so the changelog and setup docs stay in the repository.
+- The tasks and onboarding skills describe the upload and Codex sign-in steps in words instead of shell commands.
 - The ChatGPT package declares Frostbyte's OAuth endpoints, which OpenAI now requires on upload.
 
 ## [1.10.1] — 2026-12-22
