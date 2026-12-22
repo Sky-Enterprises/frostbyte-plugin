@@ -82,6 +82,8 @@ export function check(root = repo, host = 'source') {
     assert(json(join(root, '.mcp.json')).mcpServers.frostbyte.headers.Authorization === 'Bearer ${user_config.api_token}', 'Unexpected Claude authentication');
     // The Claude directory refuses command hooks and scripts from unverified organisations.
     assert(!files.some(f => f.startsWith('hooks/')), 'Claude directory package contains hooks');
+    // Its policy check also refuses any image but the icon, and text that shows one.
+    assert(!files.some(f => /\.(?:png|webp|svg|jpe?g|gif)$/i.test(f) && f !== '.claude-plugin/icon.png') && !readFileSync(join(root, 'README.md'), 'utf8').includes('<img'), 'Claude directory package contains images');
   } else {
     const ajv = new Ajv2020({allErrors: true}); addFormats(ajv);
     const validate = ajv.compile(json(join(repo, 'scripts/schemas/plugin.schema.json')));
@@ -122,7 +124,10 @@ export function check(root = repo, host = 'source') {
   return {version: manifest.version, files};
 }
 
-const allowed = (file, host) => /^(?:skills\/|assets\/)/.test(file) || file === 'LICENSE' || (host === 'openai'
+// Drops the README's image blocks for the Claude package, which ships no assets/.
+const withoutImages = readme => readme.replace(/<(p|table)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<img[\s\S]*?<\/\1>\n*/g, '');
+
+const allowed = (file, host) => file.startsWith('skills/') || (host === 'openai' && file.startsWith('assets/')) || file === 'LICENSE' || (host === 'openai'
   ? ['openai/plugin.json','openai/mcp.json'].includes(file)
   : ['.claude-plugin/plugin.json','.claude-plugin/icon.png','.mcp.json','README.md','CHANGELOG.md','docs/setup.md','docs/historical-releases.md','docs/historical-releases.json'].includes(file));
 
@@ -151,7 +156,7 @@ export function prepare(ref, output) {
       try {
         const packaged=new Map(tracked.filter(f=>allowed(f,host)).map(f=>[host==='openai'?f.replace(/^openai\//,''):f,f]));
         const inventory=[...packaged.keys()].sort();
-        for(const file of inventory){const dest=join(stage,file);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,readFileSync(join(source,packaged.get(file))));chmodSync(dest,modes.get(packaged.get(file)));utimesSync(dest,new Date('2000-01-01T00:00:00Z'),new Date('2000-01-01T00:00:00Z'));}
+        for(const file of inventory){const dest=join(stage,file);mkdirSync(dirname(dest),{recursive:true});const bytes=readFileSync(join(source,packaged.get(file)));writeFileSync(dest,host==='claude'&&file==='README.md'?withoutImages(bytes.toString()):bytes);chmodSync(dest,modes.get(packaged.get(file)));utimesSync(dest,new Date('2000-01-01T00:00:00Z'),new Date('2000-01-01T00:00:00Z'));}
         check(stage,host);
         const name=`frostbyte-${version}-${host}.zip`, path=join(output,name);
         rmSync(path,{force:true});run('zip',['-q','-X',path,...inventory],stage);
