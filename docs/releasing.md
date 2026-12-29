@@ -23,10 +23,7 @@ rather than one per Frostbyte patch.
 Use Node 22 or newer, Git, zip and unzip. Install development dependencies with
 `npm ci --ignore-scripts`. They are never shipped inside the plugin.
 
-1. Reconcile feature branches on a release branch. For this initiative, PRs #6 and
-   #7 remain intact; the candidate is stacked on #7 and includes the separate local
-   pasted-task tracking commit. Merge #6, then #7, then the candidate after review.
-   Recheck their bases after each merge. Do not publish intermediate 0.8.2/0.8.3.
+1. Merge the feature branches into a release branch and review it.
 2. Choose the version deliberately. Update `openai/plugin.json`, the three compatibility
    manifests (`.claude-plugin`, `.codex-plugin`, `.cursor-plugin`), both Claude marketplace version fields and the changelog together.
    Use patch for fixes and minor for compatible additions. For an incompatible

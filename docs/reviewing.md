@@ -1,4 +1,4 @@
-# Review the 1.0.2 candidate
+# Review a release candidate
 
 The exact prompts and expected tool calls are packaged in `openai/plugin.json` under
 `extensions.com.openai.review.test_cases` (five positive, three negative). Results
