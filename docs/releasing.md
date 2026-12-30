@@ -108,7 +108,11 @@ command does not infer or execute them.
   such text gets into any of them, skills included. After every publish, open the submission's Versions tab and
   confirm the new version passed: a refusal shows only there.
   Do not confuse the directory with Anthropic's curated `claude-plugins-official`.
-- **Cursor:** the Cursor Marketplace reads this repository (default branch) directly,
+- **Cursor (Grok Build since 30 November 2026):** the manifest and the publish page kept
+  their Cursor names. [grok.com/marketplace/submit-a-plugin](https://grok.com/marketplace/submit-a-plugin)
+  also lists plugins in Grok Bot, and the terminal app reads a separate catalogue,
+  [xai-org/plugin-marketplace](https://github.com/xai-org/plugin-marketplace), which takes pull requests.
+  The marketplace reads this repository (default branch) directly,
   with no archive, so `.cursor-plugin/` on main is what reviewers see. Submitting is a
   signed-in application at cursor.com/marketplace/publish, and Cursor reviews every
   update before it is listed. The manifest is in `.cursor-plugin/` because a root
